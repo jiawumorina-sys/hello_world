@@ -1,2 +1,2 @@
 .env
-tests/__pycache__/
+*/__pycache__/

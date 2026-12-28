@@ -4,6 +4,25 @@ Codex workspace starter.
 
 Run `python src/hello.py` from this directory.
 
+## 红蓝桌面计算器
+
+在项目根目录运行
+
+```powershell
+python -m src.calculator_ui
+```
+
+需要 Python 3.10+ 和 Tkinter。Windows 的标准 Python 安装通常包含 Tkinter。
+点击按钮或用键盘输入数字、`+`、`-`、`*`、`/`、`.`。
+按 Enter 计算，Backspace 退格，Escape 清除。
+连续运算按输入顺序计算，除零后按 Escape 清除错误。
+
+运行测试
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
 ## 项目级 Skills
 
 开发技能保存在 [`.agents/skills/`](.agents/skills/)。每个技能目录包含 `SKILL.md`，也可能包含参考资料、脚本等资源。Codex 从项目目录发现这些技能，随项目一起使用。
