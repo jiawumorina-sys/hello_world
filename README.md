@@ -64,6 +64,7 @@ python -m PyInstaller --onefile --windowed --name RedBlueCalculator --paths . sr
 | Superpowers | `test-driven-development` | 先写失败测试，再实现并验证行为 |
 | Superpowers | `requesting-code-review` | 在完成任务或合并前安排代码审查 |
 | Superpowers | `verification-before-completion` | 运行检查并根据结果确认任务状态 |
+| 项目 | [`create-pr`](.agents/skills/create-pr/SKILL.md) | 整理需求、代码变更、测试结果和审查指南并创建 PR |
 | ECC | `coding-standards` | 检查命名、可读性等编码规范 |
 | ECC | `frontend-patterns` | 使用 React、Next.js 前端开发模式 |
 | Wshobson | `architecture-patterns` | 设计分层、六边形架构和领域边界 |
