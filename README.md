@@ -4,6 +4,44 @@ Codex workspace starter.
 
 Run `python src/hello.py` from this directory.
 
+## 红蓝桌面计算器
+
+在项目根目录运行
+
+```powershell
+python -m src.calculator.calculator_app
+```
+
+需要 Python 3.10+ 和 Tkinter。Windows 的标准 Python 安装通常包含 Tkinter。
+点击按钮或用键盘输入数字、`+`、`-`、`*`、`/`、`.`。
+按 Enter 计算，Backspace 退格，Escape 清除。
+连续运算按输入顺序计算，除零后按 Escape 清除错误。
+
+运行测试
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## GitHub Actions
+
+工作流位于 `.github/workflows/ci.yml`，在 Push、Pull Request 或手动触发时运行。
+
+- 使用 Ruff 检查源码和测试代码，配置见 `pyproject.toml`。
+- 在 Windows 和 Ubuntu 上分别运行 Python 3.10、3.12、3.14 测试。Linux 使用 Xvfb 运行 Tk 窗口测试。
+- 检查和测试通过后，在 Windows 上用 PyInstaller 构建 `RedBlueCalculator.exe`。
+- 在对应 Actions 运行页面的 Artifacts 中下载 `RedBlueCalculator-windows`。
+
+本地运行质量检查和打包可使用
+
+```powershell
+python -m pip install ruff==0.11.13 pyinstaller==6.16.0
+python -m ruff check src tests
+python -m PyInstaller --onefile --windowed --name RedBlueCalculator --paths . src/calculator/calculator_app.py
+```
+
+打包建议使用 Windows 和 Python 3.12，与工作流保持一致。可执行文件生成在 `dist/`。
+
 ## 项目级 Skills
 
 开发技能保存在 [`.agents/skills/`](.agents/skills/)。每个技能目录包含 `SKILL.md`，也可能包含参考资料、脚本等资源。Codex 从项目目录发现这些技能，随项目一起使用。
@@ -26,6 +64,7 @@ Run `python src/hello.py` from this directory.
 | Superpowers | `test-driven-development` | 先写失败测试，再实现并验证行为 |
 | Superpowers | `requesting-code-review` | 在完成任务或合并前安排代码审查 |
 | Superpowers | `verification-before-completion` | 运行检查并根据结果确认任务状态 |
+| 项目 | [`create-pr`](.agents/skills/create-pr/SKILL.md) | 整理需求、代码变更、测试结果和审查指南并创建 PR |
 | ECC | `coding-standards` | 检查命名、可读性等编码规范 |
 | ECC | `frontend-patterns` | 使用 React、Next.js 前端开发模式 |
 | Wshobson | `architecture-patterns` | 设计分层、六边形架构和领域边界 |

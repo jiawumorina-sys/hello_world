@@ -1,2 +1,6 @@
 .env
-tests/__pycache__/
+__pycache__/
+build/
+dist/
+*.spec
+.ruff_cache/
