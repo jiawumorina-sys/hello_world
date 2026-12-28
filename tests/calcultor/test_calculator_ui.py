@@ -1,8 +1,8 @@
-import unittest
 import tkinter as tk
+import unittest
 
-from src.calculator_ui import key_action
-from src import calculator_ui
+from src.calculator import calculator_ui
+from src.calculator.calculator_ui import key_action
 
 
 class KeyboardTests(unittest.TestCase):

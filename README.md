@@ -9,7 +9,7 @@ Run `python src/hello.py` from this directory.
 在项目根目录运行
 
 ```powershell
-python -m src.calculator_ui
+python -m src.calculator.calculator_app
 ```
 
 需要 Python 3.10+ 和 Tkinter。Windows 的标准 Python 安装通常包含 Tkinter。
@@ -22,6 +22,25 @@ python -m src.calculator_ui
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+## GitHub Actions
+
+工作流位于 `.github/workflows/ci.yml`，在 Push、Pull Request 或手动触发时运行。
+
+- 使用 Ruff 检查源码和测试代码，配置见 `pyproject.toml`。
+- 在 Windows 和 Ubuntu 上分别运行 Python 3.10、3.12、3.14 测试。Linux 使用 Xvfb 运行 Tk 窗口测试。
+- 检查和测试通过后，在 Windows 上用 PyInstaller 构建 `RedBlueCalculator.exe`。
+- 在对应 Actions 运行页面的 Artifacts 中下载 `RedBlueCalculator-windows`。
+
+本地运行质量检查和打包可使用
+
+```powershell
+python -m pip install ruff==0.11.13 pyinstaller==6.16.0
+python -m ruff check src tests
+python -m PyInstaller --onefile --windowed --name RedBlueCalculator --paths . src/calculator/calculator_app.py
+```
+
+打包建议使用 Windows 和 Python 3.12，与工作流保持一致。可执行文件生成在 `dist/`。
 
 ## 项目级 Skills
 
